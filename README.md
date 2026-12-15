@@ -4,6 +4,8 @@
 
 MolecuLens retrieves publicly available structure files directly from the RCSB Protein Data Bank and renders them in the browser using NGL. Enter any four-character PDB accession to inspect a molecular structure in three dimensions.
 
+MolecuLens is open source under the [MIT License](LICENSE). It is written in **JavaScript, HTML, and CSS**, with [NGL Viewer](https://nglviewer.org/) providing the 3D rendering.
+
 ## What it does
 
 - Search RCSB PDB by protein name, or load an experimental structure by accession (for example `1CRN`, `4HHB`, or `1BNA`)
@@ -29,6 +31,10 @@ The viewer currently downloads legacy PDB-format coordinates. Some very large en
 ## Scientific notes
 
 MolecuLens is an exploratory visualization interface, not a replacement for careful interpretation of deposition metadata, experimental methods, validation reports, or the primary literature. Structure coordinates are fetched from the [RCSB Protein Data Bank](https://www.rcsb.org/); 3D rendering is provided by [NGL Viewer](https://nglviewer.org/).
+
+## Contributing
+
+Contributions are welcome! Read [CONTRIBUTING.md](CONTRIBUTING.md) for setup, bug reports, and pull request guidance. You can also [open an issue](https://github.com/axeclew/moleculens/issues/new/choose) to report a problem or suggest an improvement.
 
 ## License
 

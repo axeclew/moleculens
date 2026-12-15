@@ -1,0 +1,3 @@
+dist/*.js linguist-generated=false
+dist/*.css linguist-generated=false
+dist/*.html linguist-generated=false
