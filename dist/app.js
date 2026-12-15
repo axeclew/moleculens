@@ -20,7 +20,7 @@ async function loadStructure(raw) {
     const atoms=component.structure.atomCount.toLocaleString(), residues=component.structure.residueCount.toLocaleString();
     const label=known[pdb] || component.structure.title || 'Macromolecular structure';
     $('viewer-name').textContent=label; $('atom-readout').textContent=`${atoms} atoms · ${residues} residues`; setStatus(`${pdb} loaded`, `${atoms} atoms across ${residues} residues`);
-  } catch (e) { if (request !== requestNumber) return; $('viewer-empty').hidden=!!component; setStatus(`Could not load ${pdb}`, 'The PDB ID may be invalid or temporarily unavailable.', true); }
+  } catch (e) { console.error('Structure load failed:', e); if (request !== requestNumber) return; $('viewer-empty').hidden=!!component; setStatus(`Could not load ${pdb}`, 'The PDB ID may be invalid or temporarily unavailable.', true); }
 }
 async function search(query) {
   query = query.trim(); if (!query) return;

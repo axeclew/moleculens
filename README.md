@@ -22,7 +22,7 @@ cd dist
 python3 -m http.server 8080
 ```
 
-Then open `http://localhost:8080`.
+Then open [http://localhost:8080](http://localhost:8080). This address works on your own computer while the server is running; everyone who clones the repo can run their own local copy. Press `Ctrl+C` in the terminal to stop the server. An internet connection is required for the NGL viewer and PDB data.
 
 ## Scientific notes
 
