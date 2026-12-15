@@ -24,6 +24,8 @@ python3 -m http.server 8080
 
 Then open [http://localhost:8080](http://localhost:8080). This address works on your own computer while the server is running; everyone who clones the repo can run their own local copy. Press `Ctrl+C` in the terminal to stop the server. An internet connection is required for the NGL viewer and PDB data.
 
+The viewer currently downloads legacy PDB-format coordinates. Some very large entries are available only in mmCIF and cannot yet be loaded by this version.
+
 ## Scientific notes
 
 MolecuLens is an exploratory visualization interface, not a replacement for careful interpretation of deposition metadata, experimental methods, validation reports, or the primary literature. Structure coordinates are fetched from the [RCSB Protein Data Bank](https://www.rcsb.org/); 3D rendering is provided by [NGL Viewer](https://nglviewer.org/).

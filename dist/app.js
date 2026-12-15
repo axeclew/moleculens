@@ -1,5 +1,5 @@
 /* MolecuLens: browser-only PDB exploration powered by NGL and RCSB PDB. */
-const stage = new NGL.Stage('viewer', { backgroundColor: '#0e2925', quality: 'high' });
+const stage = new NGL.Stage('viewer', { backgroundColor: '#ffffff', quality: 'high' });
 let component = null, representation = null, requestNumber = 0;
 const $ = (id) => document.getElementById(id);
 const known = { '1CRN':'Crambin · plant seed protein', '1BNA':'B-DNA dodecamer', '4HHB':'Human deoxyhemoglobin' };
@@ -12,12 +12,15 @@ async function loadStructure(raw) {
   if (!/^[A-Z0-9]{4}$/.test(pdb)) { setStatus('Use a four-character PDB ID', 'Examples: 1CRN, 4HHB, 1BNA', true); return; }
   $('viewer-empty').hidden=true; $('pdb-input').value=pdb; $('pdb-badge').textContent=`PDB ${pdb}`; $('viewer-name').textContent=`Loading ${pdb}…`; setStatus(`Loading ${pdb}`, 'Retrieving experimental coordinates…');
   try {
-    const loaded = await stage.loadFile(`https://files.rcsb.org/download/${pdb}.cif`, {defaultRepresentation:false});
+    const response = await fetch(`https://files.rcsb.org/download/${pdb}.pdb`);
+    if (!response.ok) throw new Error(`PDB request failed (${response.status})`);
+    const blob = await response.blob();
+    const loaded = await stage.loadFile(blob, {ext:'pdb', name:pdb, defaultRepresentation:false});
     if (request !== requestNumber) { stage.removeComponent(loaded); return; }
     if (component) stage.removeComponent(component);
     component = loaded; representation = null;
     drawRepresentation(); component.autoView(800);
-    const atoms=component.structure.atomCount.toLocaleString(), residues=component.structure.residueCount.toLocaleString();
+    const atoms=component.structure.atomCount.toLocaleString(), residues=component.structure.residueStore.count.toLocaleString();
     const label=known[pdb] || component.structure.title || 'Macromolecular structure';
     $('viewer-name').textContent=label; $('atom-readout').textContent=`${atoms} atoms · ${residues} residues`; setStatus(`${pdb} loaded`, `${atoms} atoms across ${residues} residues`);
   } catch (e) { console.error('Structure load failed:', e); if (request !== requestNumber) return; $('viewer-empty').hidden=!!component; setStatus(`Could not load ${pdb}`, 'The PDB ID may be invalid or temporarily unavailable.', true); }
