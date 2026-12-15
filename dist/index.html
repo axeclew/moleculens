@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="MolecuLens is an interactive Protein Data Bank explorer for molecular biology and biophysics." />
+    <title>MolecuLens — Protein Structure Explorer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="https://unpkg.com/ngl@2.0.0-dev.37/dist/ngl.js"></script>
+  </head>
+  <body>
+    <main>
+      <section class="app-shell" aria-label="MolecuLens protein structure explorer">
+        <header class="topbar">
+          <a class="brand" href="#top" aria-label="MolecuLens home"><span class="brand-mark">M</span><span>Molecu<span>Lens</span></span></a>
+          <div class="topbar-meta"><span class="pulse"></span><span>LIVE PDB EXPLORER</span><span class="dot-divider">•</span><span>v1.0</span></div>
+          <a class="about-link" href="#field-notes">Why this matters</a>
+        </header>
+
+        <div class="workspace" id="top">
+          <aside class="control-panel">
+            <div class="eyebrow">STRUCTURE INPUT</div>
+            <h1>See the <em>shape</em><br/>behind biology.</h1>
+            <p class="intro">Load an experimentally determined macromolecule from the Protein Data Bank, then explore how form creates function.</p>
+
+            <form id="structure-form" class="search-form">
+              <label for="pdb-input">PDB ACCESSION</label>
+              <div class="input-row"><input id="pdb-input" maxlength="4" autocomplete="off" spellcheck="false" value="1CRN" aria-describedby="search-help" /><button type="submit">Load structure</button></div>
+              <p id="search-help">Try <button class="inline-sample" type="button" data-pdb="1CRN">1CRN</button> crambin, <button class="inline-sample" type="button" data-pdb="1BNA">1BNA</button> DNA, or <button class="inline-sample" type="button" data-pdb="4HHB">4HHB</button> hemoglobin.</p>
+            </form>
+
+            <div class="status-card" id="status-card" aria-live="polite"><span class="status-orb"></span><div><strong id="status-title">Preparing 1CRN</strong><small id="status-detail">Fetching coordinates from RCSB PDB</small></div></div>
+
+            <div class="control-group">
+              <div class="group-label"><span>REPRESENTATION</span><span id="repr-label">Cartoon</span></div>
+              <div class="segmented" role="group" aria-label="Molecular representation"><button class="active" data-repr="cartoon">Cartoon</button><button data-repr="ball+stick">Ball & stick</button><button data-repr="surface">Surface</button></div>
+            </div>
+
+            <div class="control-group">
+              <div class="group-label"><span>COLOR SCHEME</span><span id="color-label">Secondary structure</span></div>
+              <select id="color-scheme" aria-label="Color scheme"><option value="sstruc">Secondary structure</option><option value="chainname">By chain</option><option value="residueindex">Residue sequence</option><option value="element">By element</option></select>
+            </div>
+
+            <div class="control-group">
+              <div class="group-label"><label for="selection">RESIDUE / LIGAND FOCUS</label><span>Optional</span></div>
+              <input id="selection" placeholder="e.g. 20-35, HEM, :A" aria-label="Residue or ligand selection" />
+              <button id="focus-button" class="secondary" type="button">Focus selection</button>
+            </div>
+
+            <div class="action-row"><button id="reset-button" class="icon-button" type="button" title="Reset view">↺ Reset</button><button id="image-button" class="icon-button" type="button" title="Save PNG">⌁ Snapshot</button></div>
+          </aside>
+
+          <section class="viewer-panel">
+            <div id="viewer" aria-label="Interactive three dimensional molecular structure"></div>
+            <div class="viewer-overlay top"><span id="pdb-badge">PDB 1CRN</span><span class="hint">DRAG TO ROTATE · SCROLL TO ZOOM</span></div>
+            <div class="viewer-overlay bottom"><span id="viewer-name">Loading crambin…</span><span id="atom-readout">—</span></div>
+            <div id="viewer-empty" class="viewer-empty" hidden><div>✦</div><strong>Structure unavailable</strong><p>Check the four-character PDB ID and try again.</p></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="insight-strip" aria-label="Exploration guide">
+        <div><span class="number">01</span><h2>Orientation</h2><p>Drag freely, zoom into a binding pocket, and double-click any feature to center it.</p></div>
+        <div><span class="number">02</span><h2>Questions, not just views</h2><p>Compare chain architecture, isolate residue ranges, and switch representations to test structural hypotheses.</p></div>
+        <div><span class="number">03</span><h2>From atom to idea</h2><p>Every PDB entry is a starting point for asking how molecular geometry carries biological information.</p></div>
+      </section>
+
+      <section class="field-notes" id="field-notes">
+        <div class="notes-heading"><span class="eyebrow">FIELD NOTES</span><h2>Structural biology makes invisible mechanisms <em>legible.</em></h2></div>
+        <div class="notes-body"><p>MolecuLens is a small, open tool for learning to look carefully at biomolecules: the fold of a protein, the geometry of a cofactor, the complementarity of a binding interface.</p><p>The viewer uses public coordinate files from the <a href="https://www.rcsb.org/" target="_blank" rel="noreferrer">RCSB Protein Data Bank</a>. It is designed as a launchpad for research conversations—not a substitute for validation, primary literature, or experimental context.</p><div class="citation">BUILT FOR CURIOUS MOLECULAR BIOLOGISTS<br/>AND FUTURE BIOPHYSICISTS.</div></div>
+      </section>
+    </main>
+    <footer><span>MOLECULENS / OPEN STRUCTURAL EXPLORATION</span><span>Coordinates provided by RCSB PDB</span></footer>
+    <script src="./app.js"></script>
+  </body>
+</html>
