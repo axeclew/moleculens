@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./extra.css" />
     <script src="https://unpkg.com/ngl@2.0.0-dev.37/dist/ngl.js"></script>
   </head>
   <body>
@@ -27,9 +28,10 @@
             <p class="intro">Load an experimentally determined macromolecule from the Protein Data Bank, then explore how form creates function.</p>
 
             <form id="structure-form" class="search-form">
-              <label for="pdb-input">PDB ACCESSION</label>
-              <div class="input-row"><input id="pdb-input" maxlength="4" autocomplete="off" spellcheck="false" value="1CRN" aria-describedby="search-help" /><button type="submit">Load structure</button></div>
+              <label for="pdb-input">PROTEIN NAME OR PDB ACCESSION</label>
+              <div class="input-row"><input id="pdb-input" autocomplete="off" spellcheck="false" value="1CRN" aria-describedby="search-help" /><button type="submit">Search / load</button></div>
               <p id="search-help">Try <button class="inline-sample" type="button" data-pdb="1CRN">1CRN</button> crambin, <button class="inline-sample" type="button" data-pdb="1BNA">1BNA</button> DNA, or <button class="inline-sample" type="button" data-pdb="4HHB">4HHB</button> hemoglobin.</p>
+              <div id="search-results" aria-live="polite"></div>
             </form>
 
             <div class="status-card" id="status-card" aria-live="polite"><span class="status-orb"></span><div><strong id="status-title">Preparing 1CRN</strong><small id="status-detail">Fetching coordinates from RCSB PDB</small></div></div>

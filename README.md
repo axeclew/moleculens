@@ -6,7 +6,7 @@ MolecuLens retrieves publicly available structure files directly from the RCSB P
 
 ## What it does
 
-- Load an experimental structure from RCSB PDB by accession (for example `1CRN`, `4HHB`, or `1BNA`)
+- Search RCSB PDB by protein name, or load an experimental structure by accession (for example `1CRN`, `4HHB`, or `1BNA`)
 - Rotate, pan, zoom, and center structures naturally in 3D
 - Switch among cartoon, ball-and-stick, and molecular-surface representations
 - Color by secondary structure, chain, residue sequence, or element
