@@ -2,6 +2,8 @@
 
 **An interactive Protein Data Bank explorer for molecular biology and biophysics.**
 
+Visit the website: [axeclew.github.io/moleculens](https://axeclew.github.io/moleculens/).
+
 MolecuLens retrieves publicly available structure files directly from the RCSB Protein Data Bank and renders them in the browser using NGL. Enter any four-character PDB accession to inspect a molecular structure in three dimensions.
 
 MolecuLens is open source under the [MIT License](LICENSE). It is written in **JavaScript, HTML, and CSS**, with [NGL Viewer](https://nglviewer.org/) providing the 3D rendering.
